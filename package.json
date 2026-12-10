@@ -1,0 +1,36 @@
+{
+  "name": "kakushi-camera",
+  "productName": "透かしカメラ",
+  "version": "1.1.0",
+  "description": "透かしカメラ - 常に最前面に置ける透過カメラ",
+  "author": "透かしカメラ",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dir",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64",
+    "dist:win": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "local.sukashicamera",
+    "productName": "透かしカメラ",
+    "files": ["main.js", "preload.js", "index.html"],
+    "directories": { "buildResources": "build", "output": "dist" },
+    "mac": {
+      "category": "public.app-category.photography",
+      "icon": "build/icon.png",
+      "artifactName": "SukashiCamera-${version}-${arch}.${ext}",
+      "extendInfo": { "NSCameraUsageDescription": "写真を撮影するためにカメラを使用します。" }
+    },
+    "dmg": { "title": "透かしカメラ" },
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "SukashiCamera-Setup-${version}.${ext}"
+    },
+    "nsis": { "oneClick": true, "perMachine": false }
+  }
+}
